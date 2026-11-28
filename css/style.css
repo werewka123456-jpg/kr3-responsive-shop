@@ -474,3 +474,93 @@ a:focus-visible {
   outline: 3px solid var(--color-primary, #0057b8);
   outline-offset: 3px;
 }
+
+/* ===============================
+   9. Таблицы (Характеристики)
+   =============================== */
+.table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: var(--space-lg) 0;
+}
+
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(34, 43, 23, 0.05);
+}
+
+.product-table thead {
+  display: none; 
+}
+
+.product-table td {
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.product-table td:last-child {
+  border-bottom: none;
+}
+
+.product-table td::before {
+  content: attr(data-label);
+  font-weight: bold;
+  color: var(--color-primary);
+  display: inline-block;
+  width: 40%; 
+}
+
+/* ===============================
+   10. Адаптив для таблиц (Карточки)
+   =============================== */
+@media screen and (max-width: 768px) {
+  .table-wrapper {
+    overflow-x: visible;
+  }
+
+  .product-table {
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .product-table tr {
+    display: block;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-md);
+    padding: var(--space-md);
+    box-shadow: 0 2px 6px rgba(34, 43, 23, 0.03);
+  }
+
+  .product-table td {
+    display: block;
+    padding: 0;
+    border-bottom: none;
+  }
+
+  .product-table td::before {
+    display: block;
+    width: 100%;
+    font-size: 0.85em;
+    color: var(--color-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+
+  .product-table td {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: var(--color-text);
+  }
+
+  .product-table tr:last-child {
+    margin-bottom: 0;
+  }
+}
